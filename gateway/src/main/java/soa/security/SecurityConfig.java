@@ -2,8 +2,12 @@ package soa.security;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.HttpStatusEntryPoint;
+import org.springframework.security.web.access.AccessDeniedHandler;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 @Configuration
@@ -25,24 +29,45 @@ public class SecurityConfig {
             .httpBasic(basic -> basic.disable())
             .logout(logout -> logout.disable())
 
-            .authorizeHttpRequests(auth -> auth
+            .exceptionHandling(exception -> exception
+                .authenticationEntryPoint(
+                    new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED))
+                .accessDeniedHandler(accessDeniedHandler())
+            )
 
-                // Login is publicly accessible
+            .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/auth/**").permitAll()
 
-                // ADMIN and FACULTY can access student information
-                .requestMatchers("/students/**")
+                // Student permissions
+                .requestMatchers(HttpMethod.GET, "/students/**")
                     .hasAnyRole("ADMIN", "FACULTY")
+                .requestMatchers(HttpMethod.POST, "/students/**")
+                    .hasRole("ADMIN")
+                .requestMatchers(HttpMethod.PUT, "/students/**")
+                    .hasRole("ADMIN")
+                .requestMatchers(HttpMethod.DELETE, "/students/**")
+                    .hasRole("ADMIN")
 
-                // ADMIN and FACULTY can access attendance
-                .requestMatchers("/attendance/**")
+                // Attendance permissions
+                .requestMatchers(HttpMethod.GET, "/attendance/**")
                     .hasAnyRole("ADMIN", "FACULTY")
-
-                // ADMIN and FACULTY can access results
-                .requestMatchers("/results/**")
+                .requestMatchers(HttpMethod.POST, "/attendance/**")
                     .hasAnyRole("ADMIN", "FACULTY")
+                .requestMatchers(HttpMethod.PUT, "/attendance/**")
+                    .hasRole("ADMIN")
+                .requestMatchers(HttpMethod.DELETE, "/attendance/**")
+                    .hasRole("ADMIN")
 
-                // Everything else requires authentication
+                // Result permissions
+                .requestMatchers(HttpMethod.GET, "/results/**")
+                    .hasAnyRole("ADMIN", "FACULTY")
+                .requestMatchers(HttpMethod.POST, "/results/**")
+                    .hasAnyRole("ADMIN", "FACULTY")
+                .requestMatchers(HttpMethod.PUT, "/results/**")
+                    .hasRole("ADMIN")
+                .requestMatchers(HttpMethod.DELETE, "/results/**")
+                    .hasRole("ADMIN")
+
                 .anyRequest().authenticated()
             )
 
@@ -52,5 +77,16 @@ public class SecurityConfig {
             );
 
         return http.build();
+    }
+
+    @Bean
+    public AccessDeniedHandler accessDeniedHandler() {
+        return (request, response, exception) -> {
+            response.setStatus(HttpStatus.FORBIDDEN.value());
+            response.setContentType("application/json");
+            response.getWriter().write(
+                "{\"error\":\"You do not have permission to access this resource\"}"
+            );
+        };
     }
 }

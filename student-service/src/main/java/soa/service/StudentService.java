@@ -8,6 +8,7 @@ import org.springframework.web.client.RestClient;
 
 import soa.entity.Student;
 import soa.repository.StudentRepository;
+import soa.exception.StudentNotFoundException;
 
 @Service
 public class StudentService {
@@ -35,17 +36,15 @@ public class StudentService {
 
     // Get student by ID
     public Student getStudentById(Long id) {
-        return studentRepository.findById(id).orElse(null);
+        return studentRepository.findById(id)
+                .orElseThrow(() -> new StudentNotFoundException(id));
     }
 
     // Update student
     public Student updateStudent(Long id, Student student) {
 
-        Student existingStudent = studentRepository.findById(id).orElse(null);
-
-        if (existingStudent == null) {
-            return null;
-        }
+        Student existingStudent = studentRepository.findById(id)
+                .orElseThrow(() -> new StudentNotFoundException(id));
 
         existingStudent.setName(student.getName());
         existingStudent.setEmail(student.getEmail());
@@ -56,22 +55,24 @@ public class StudentService {
     }
 
     // Delete student
-    public boolean deleteStudent(Long id) {
+    public void deleteStudent(Long id) {
 
         if (!studentRepository.existsById(id)) {
-            return false;
+            throw new StudentNotFoundException(id);
         }
 
         studentRepository.deleteById(id);
-        return true;
     }
 
     // Student Service → Result Service
-    public Object getResultsFromResultService(Long studentId) {
+    // Forward the original JWT token
+    public Object getResultsFromResultService(
+            Long studentId, String authorizationHeader) {
 
         return restClientBuilder.build()
                 .get()
                 .uri("http://result-service/results/student/" + studentId)
+                .header("Authorization", authorizationHeader)
                 .retrieve()
                 .body(Object.class);
     }

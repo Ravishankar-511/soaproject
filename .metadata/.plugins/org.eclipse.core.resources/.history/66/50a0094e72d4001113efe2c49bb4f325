@@ -1,0 +1,108 @@
+
+package soa.controller;
+
+import java.util.List;
+
+import jakarta.validation.Valid;
+
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import soa.entity.Student;
+import soa.service.StudentService;
+
+@RestController
+@RequestMapping("/students")
+public class StudentController {
+
+    private final StudentService studentService;
+
+    public StudentController(StudentService studentService) {
+        this.studentService = studentService;
+    }
+
+    // Add student with validation
+    @PostMapping
+    public ResponseEntity<Student> addStudent(
+            @Valid @RequestBody Student student) {
+
+        return ResponseEntity.ok(studentService.addStudent(student));
+    }
+
+    // Get all students
+    @GetMapping
+    public ResponseEntity<List<Student>> getAllStudents() {
+        return ResponseEntity.ok(studentService.getAllStudents());
+    }
+
+    // Get student by ID
+    @GetMapping("/{id}")
+    public ResponseEntity<?> getStudentById(@PathVariable Long id) {
+
+        Student student = studentService.getStudentById(id);
+
+        if (student == null) {
+            return ResponseEntity.status(404)
+                    .body("Student not found with ID: " + id);
+        }
+
+        return ResponseEntity.ok(student);
+    }
+
+    // Update student with validation
+    @PutMapping("/{id}")
+    public ResponseEntity<?> updateStudent(
+            @PathVariable Long id,
+            @Valid @RequestBody Student student) {
+
+        Student updatedStudent =
+                studentService.updateStudent(id, student);
+
+        if (updatedStudent == null) {
+            return ResponseEntity.status(404)
+                    .body("Student not found with ID: " + id);
+        }
+
+        return ResponseEntity.ok(updatedStudent);
+    }
+
+    // Delete student
+    @DeleteMapping("/{id}")
+    public ResponseEntity<?> deleteStudent(@PathVariable Long id) {
+
+        boolean deleted = studentService.deleteStudent(id);
+
+        if (!deleted) {
+            return ResponseEntity.status(404)
+                    .body("Student not found with ID: " + id);
+        }
+
+        return ResponseEntity.noContent().build();
+    }
+
+    // Student Service → Result Service
+    @GetMapping("/results/{studentId}")
+    public ResponseEntity<?> getStudentResults(
+            @PathVariable Long studentId,
+            @RequestHeader(HttpHeaders.AUTHORIZATION) String authorizationHeader) {
+
+        Object results = studentService.getResultsFromResultService(
+                studentId, authorizationHeader);
+
+        if (results == null) {
+            return ResponseEntity.status(404)
+                    .body("Results not found for student ID: " + studentId);
+        }
+
+        return ResponseEntity.ok(results);
+    }
+}

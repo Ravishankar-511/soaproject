@@ -8,6 +8,7 @@ import org.springframework.web.client.RestClient;
 
 import soa.entity.Attendance;
 import soa.repository.AttendanceRepository;
+import soa.exception.AttendanceNotFoundException;
 
 @Service
 public class AttendanceService {
@@ -18,6 +19,7 @@ public class AttendanceService {
     public AttendanceService(
             AttendanceRepository attendanceRepository,
             @LoadBalanced RestClient.Builder restClientBuilder) {
+
         this.attendanceRepository = attendanceRepository;
         this.restClientBuilder = restClientBuilder;
     }
@@ -31,17 +33,20 @@ public class AttendanceService {
     }
 
     public Attendance getAttendanceById(Long id) {
-        return attendanceRepository.findById(id).orElse(null);
+        return attendanceRepository.findById(id)
+                .orElseThrow(() -> new AttendanceNotFoundException(id));
+    }
+
+    // Get attendance records by student ID
+    public List<Attendance> getAttendanceByStudentId(Long studentId) {
+        return attendanceRepository.findByStudentId(studentId);
     }
 
     public Attendance updateAttendance(Long id, Attendance attendance) {
 
         Attendance existingAttendance =
-                attendanceRepository.findById(id).orElse(null);
-
-        if (existingAttendance == null) {
-            return null;
-        }
+                attendanceRepository.findById(id)
+                .orElseThrow(() -> new AttendanceNotFoundException(id));
 
         existingAttendance.setStudentId(attendance.getStudentId());
         existingAttendance.setDate(attendance.getDate());
@@ -50,21 +55,24 @@ public class AttendanceService {
         return attendanceRepository.save(existingAttendance);
     }
 
-    public boolean deleteAttendance(Long id) {
+    public void deleteAttendance(Long id) {
 
         if (!attendanceRepository.existsById(id)) {
-            return false;
+            throw new AttendanceNotFoundException(id);
         }
 
         attendanceRepository.deleteById(id);
-        return true;
     }
 
-    public Object getStudentFromStudentService(Long studentId) {
+    // Attendance Service → Student Service
+    // Forward the original JWT token
+    public Object getStudentFromStudentService(
+            Long studentId, String authorizationHeader) {
 
         return restClientBuilder.build()
                 .get()
                 .uri("http://student-service/students/" + studentId)
+                .header("Authorization", authorizationHeader)
                 .retrieve()
                 .body(Object.class);
     }

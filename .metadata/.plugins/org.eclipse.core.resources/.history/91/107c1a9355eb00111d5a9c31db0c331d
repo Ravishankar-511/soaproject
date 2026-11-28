@@ -1,0 +1,23 @@
+
+spring.application.name=student-service
+
+server.port=8082
+
+# Eureka Configuration
+eureka.client.service-url.defaultZone=http://localhost:8761/eureka/
+eureka.client.register-with-eureka=true
+eureka.client.fetch-registry=true
+
+# PostgreSQL Configuration
+spring.datasource.url=jdbc:postgresql://localhost:5432/PS31
+spring.datasource.username=postgres
+spring.datasource.password=root
+
+# JPA Configuration
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
+
+# JWT Configuration - must match Auth Service
+jwt.secret=MySuperSecretKeyForStudentManagementPlatform2026
+jwt.expiration=3600000

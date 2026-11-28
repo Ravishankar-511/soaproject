@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 
 import soa.entity.Result;
 import soa.repository.ResultRepository;
+import soa.exception.ResultNotFoundException;
 
 @Service
 public class ResultService {
@@ -28,18 +29,15 @@ public class ResultService {
 
     // Get result by ID
     public Result getResultById(Long id) {
-        return resultRepository.findById(id).orElse(null);
+        return resultRepository.findById(id)
+                .orElseThrow(() -> new ResultNotFoundException(id));
     }
 
     // Update result
     public Result updateResult(Long id, Result result) {
 
-        Result existingResult =
-                resultRepository.findById(id).orElse(null);
-
-        if (existingResult == null) {
-            return null;
-        }
+        Result existingResult = resultRepository.findById(id)
+                .orElseThrow(() -> new ResultNotFoundException(id));
 
         existingResult.setStudentId(result.getStudentId());
         existingResult.setSubject(result.getSubject());
@@ -50,14 +48,13 @@ public class ResultService {
     }
 
     // Delete result
-    public boolean deleteResult(Long id) {
+    public void deleteResult(Long id) {
 
         if (!resultRepository.existsById(id)) {
-            return false;
+            throw new ResultNotFoundException(id);
         }
 
         resultRepository.deleteById(id);
-        return true;
     }
 
     // Get results by student ID

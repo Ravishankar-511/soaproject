@@ -2,6 +2,7 @@ package soa.controller;
 
 import java.util.List;
 
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -19,24 +20,34 @@ public class AttendanceController {
     }
 
     @PostMapping
-    public Attendance addAttendance(@RequestBody Attendance attendance) {
-        return attendanceService.addAttendance(attendance);
+    public ResponseEntity<Attendance> addAttendance(
+            @RequestBody Attendance attendance) {
+
+        return ResponseEntity.ok(
+                attendanceService.addAttendance(attendance));
     }
 
     @GetMapping
-    public List<Attendance> getAllAttendance() {
-        return attendanceService.getAllAttendance();
+    public ResponseEntity<List<Attendance>> getAllAttendance() {
+        return ResponseEntity.ok(
+                attendanceService.getAllAttendance());
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Attendance> getAttendanceById(@PathVariable Long id) {
-        Attendance attendance = attendanceService.getAttendanceById(id);
+    public ResponseEntity<Attendance> getAttendanceById(
+            @PathVariable Long id) {
 
-        if (attendance == null) {
-            return ResponseEntity.notFound().build();
-        }
+        return ResponseEntity.ok(
+                attendanceService.getAttendanceById(id));
+    }
 
-        return ResponseEntity.ok(attendance);
+    // Get attendance records by student ID
+    @GetMapping("/student/{studentId}")
+    public ResponseEntity<List<Attendance>> getAttendanceByStudentId(
+            @PathVariable Long studentId) {
+
+        return ResponseEntity.ok(
+                attendanceService.getAttendanceByStudentId(studentId));
     }
 
     @PutMapping("/{id}")
@@ -44,29 +55,29 @@ public class AttendanceController {
             @PathVariable Long id,
             @RequestBody Attendance attendance) {
 
-        Attendance updatedAttendance =
-                attendanceService.updateAttendance(id, attendance);
-
-        if (updatedAttendance == null) {
-            return ResponseEntity.notFound().build();
-        }
-
-        return ResponseEntity.ok(updatedAttendance);
+        return ResponseEntity.ok(
+                attendanceService.updateAttendance(id, attendance));
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<String> deleteAttendance(@PathVariable Long id) {
+    public ResponseEntity<Void> deleteAttendance(
+            @PathVariable Long id) {
 
-        if (!attendanceService.deleteAttendance(id)) {
-            return ResponseEntity.notFound().build();
-        }
+        attendanceService.deleteAttendance(id);
 
-        return ResponseEntity.ok("Attendance deleted successfully");
+        return ResponseEntity.noContent().build();
     }
-    @GetMapping("/student/{studentId}")
-    public ResponseEntity<Object> getStudent(@PathVariable Long studentId) {
 
-        Object student = attendanceService.getStudentFromStudentService(studentId);
+    // Attendance Service → Student Service
+    // Forward the JWT token to Student Service
+    @GetMapping("/student-details/{studentId}")
+    public ResponseEntity<Object> getStudent(
+            @PathVariable Long studentId,
+            @RequestHeader(HttpHeaders.AUTHORIZATION)
+            String authorizationHeader) {
+
+        Object student = attendanceService.getStudentFromStudentService(
+                studentId, authorizationHeader);
 
         if (student == null) {
             return ResponseEntity.notFound().build();

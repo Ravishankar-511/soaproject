@@ -1,0 +1,107 @@
+
+services:
+
+  eurekaserver:
+    image: eurekaserver:1.0
+    container_name: eureka-server
+    ports:
+      - "8761:8761"
+    networks:
+      - soa-network
+
+  auth-service:
+    image: auth-service:1.0
+    container_name: auth-service
+    ports:
+      - "8081:8081"
+    environment:
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eurekaserver:8761/eureka/
+      SPRING_DATASOURCE_URL: jdbc:postgresql://host.docker.internal:5432/PS31
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+    depends_on:
+      - eurekaserver
+    networks:
+      - soa-network
+
+  student-service:
+    image: student-service:1.0
+    container_name: student-service
+    ports:
+      - "8082:8082"
+    environment:
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eurekaserver:8761/eureka/
+      SPRING_DATASOURCE_URL: jdbc:postgresql://host.docker.internal:5432/PS31
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+    depends_on:
+      - eurekaserver
+    networks:
+      - soa-network
+
+  student-service-2:
+    image: student-service:1.0
+    container_name: student-service-2
+    ports:
+      - "8085:8082"
+    environment:
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eurekaserver:8761/eureka/
+      SPRING_DATASOURCE_URL: jdbc:postgresql://host.docker.internal:5432/PS31
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+    depends_on:
+      - eurekaserver
+    networks:
+      - soa-network
+
+  attendance-service:
+    image: attendance-service:1.0
+    container_name: attendance-service
+    ports:
+      - "8083:8083"
+    environment:
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eurekaserver:8761/eureka/
+      SPRING_DATASOURCE_URL: jdbc:postgresql://host.docker.internal:5432/PS31
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+    depends_on:
+      - eurekaserver
+    networks:
+      - soa-network
+
+  result-service:
+    image: result-service:1.0
+    container_name: result-service
+    ports:
+      - "8084:8084"
+    environment:
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eurekaserver:8761/eureka/
+      SPRING_DATASOURCE_URL: jdbc:postgresql://host.docker.internal:5432/PS31
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+    depends_on:
+      - eurekaserver
+    networks:
+      - soa-network
+
+  gateway:
+    image: gateway:1.0
+    container_name: gateway
+    ports:
+      - "8092:8092"
+    environment:
+      SERVER_PORT: 8092
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eurekaserver:8761/eureka/
+    depends_on:
+      - eurekaserver
+    networks:
+      - soa-network
+
+networks:
+  soa-network:
+    driver: bridge

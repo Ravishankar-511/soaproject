@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?><testrun name="java" project="student-service" tests="17" started="17" failures="0" errors="0" ignored="0">
+  <testsuite name="soa.StudentServiceApplicationTests" time="0.292" displayname="StudentServiceApplicationTests" uniqueid="[engine:junit-jupiter]/[class:soa.StudentServiceApplicationTests]">
+    <testcase name="contextLoads" classname="soa.StudentServiceApplicationTests" time="0.292" displayname="contextLoads()" uniqueid="[engine:junit-jupiter]/[class:soa.StudentServiceApplicationTests]/[method:contextLoads()]"/>
+  </testsuite>
+  <testsuite name="soa.controller.StudentControllerTest" time="1.231" displayname="StudentControllerTest" uniqueid="[engine:junit-jupiter]/[class:soa.controller.StudentControllerTest]">
+    <testcase name="testAddStudentWithInvalidEmail" classname="soa.controller.StudentControllerTest" time="0.673" displayname="testAddStudentWithInvalidEmail()" uniqueid="[engine:junit-jupiter]/[class:soa.controller.StudentControllerTest]/[method:testAddStudentWithInvalidEmail()]"/>
+    <testcase name="testUpdateStudent" classname="soa.controller.StudentControllerTest" time="0.229" displayname="testUpdateStudent()" uniqueid="[engine:junit-jupiter]/[class:soa.controller.StudentControllerTest]/[method:testUpdateStudent()]"/>
+    <testcase name="testAddStudent" classname="soa.controller.StudentControllerTest" time="0.047" displayname="testAddStudent()" uniqueid="[engine:junit-jupiter]/[class:soa.controller.StudentControllerTest]/[method:testAddStudent()]"/>
+    <testcase name="testDeleteStudent" classname="soa.controller.StudentControllerTest" time="0.046" displayname="testDeleteStudent()" uniqueid="[engine:junit-jupiter]/[class:soa.controller.StudentControllerTest]/[method:testDeleteStudent()]"/>
+    <testcase name="testGetAllStudents" classname="soa.controller.StudentControllerTest" time="0.039" displayname="testGetAllStudents()" uniqueid="[engine:junit-jupiter]/[class:soa.controller.StudentControllerTest]/[method:testGetAllStudents()]"/>
+    <testcase name="testGetStudentById" classname="soa.controller.StudentControllerTest" time="0.024" displayname="testGetStudentById()" uniqueid="[engine:junit-jupiter]/[class:soa.controller.StudentControllerTest]/[method:testGetStudentById()]"/>
+    <testcase name="testAddStudentWithEmptyName" classname="soa.controller.StudentControllerTest" time="0.051" displayname="testAddStudentWithEmptyName()" uniqueid="[engine:junit-jupiter]/[class:soa.controller.StudentControllerTest]/[method:testAddStudentWithEmptyName()]"/>
+    <testcase name="testGetStudentResults" classname="soa.controller.StudentControllerTest" time="0.061" displayname="testGetStudentResults()" uniqueid="[engine:junit-jupiter]/[class:soa.controller.StudentControllerTest]/[method:testGetStudentResults()]"/>
+    <testcase name="testAddStudentWithEmptyDepartment" classname="soa.controller.StudentControllerTest" time="0.049" displayname="testAddStudentWithEmptyDepartment()" uniqueid="[engine:junit-jupiter]/[class:soa.controller.StudentControllerTest]/[method:testAddStudentWithEmptyDepartment()]"/>
+  </testsuite>
+  <testsuite name="soa.service.StudentServiceTest" time="0.415" displayname="StudentServiceTest" uniqueid="[engine:junit-jupiter]/[class:soa.service.StudentServiceTest]">
+    <testcase name="testUpdateStudent" classname="soa.service.StudentServiceTest" time="0.384" displayname="testUpdateStudent()" uniqueid="[engine:junit-jupiter]/[class:soa.service.StudentServiceTest]/[method:testUpdateStudent()]"/>
+    <testcase name="testAddStudent" classname="soa.service.StudentServiceTest" time="0.005" displayname="testAddStudent()" uniqueid="[engine:junit-jupiter]/[class:soa.service.StudentServiceTest]/[method:testAddStudent()]"/>
+    <testcase name="testStudentNotFound" classname="soa.service.StudentServiceTest" time="0.008" displayname="testStudentNotFound()" uniqueid="[engine:junit-jupiter]/[class:soa.service.StudentServiceTest]/[method:testStudentNotFound()]"/>
+    <testcase name="testDeleteStudent" classname="soa.service.StudentServiceTest" time="0.004" displayname="testDeleteStudent()" uniqueid="[engine:junit-jupiter]/[class:soa.service.StudentServiceTest]/[method:testDeleteStudent()]"/>
+    <testcase name="testDeleteStudentNotFound" classname="soa.service.StudentServiceTest" time="0.003" displayname="testDeleteStudentNotFound()" uniqueid="[engine:junit-jupiter]/[class:soa.service.StudentServiceTest]/[method:testDeleteStudentNotFound()]"/>
+    <testcase name="testGetAllStudents" classname="soa.service.StudentServiceTest" time="0.002" displayname="testGetAllStudents()" uniqueid="[engine:junit-jupiter]/[class:soa.service.StudentServiceTest]/[method:testGetAllStudents()]"/>
+    <testcase name="testGetStudentById" classname="soa.service.StudentServiceTest" time="0.005" displayname="testGetStudentById()" uniqueid="[engine:junit-jupiter]/[class:soa.service.StudentServiceTest]/[method:testGetStudentById()]"/>
+  </testsuite>
+</testrun>

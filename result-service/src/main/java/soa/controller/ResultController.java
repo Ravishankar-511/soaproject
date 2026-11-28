@@ -31,8 +31,7 @@ public class ResultController {
             @RequestBody Result result) {
 
         return ResponseEntity.ok(
-                resultService.addResult(result)
-        );
+                resultService.addResult(result));
     }
 
     // Get all results
@@ -40,8 +39,7 @@ public class ResultController {
     public ResponseEntity<List<Result>> getAllResults() {
 
         return ResponseEntity.ok(
-                resultService.getAllResults()
-        );
+                resultService.getAllResults());
     }
 
     // Get result by ID
@@ -49,13 +47,8 @@ public class ResultController {
     public ResponseEntity<Result> getResultById(
             @PathVariable Long id) {
 
-        Result result = resultService.getResultById(id);
-
-        if (result == null) {
-            return ResponseEntity.notFound().build();
-        }
-
-        return ResponseEntity.ok(result);
+        return ResponseEntity.ok(
+                resultService.getResultById(id));
     }
 
     // Update result
@@ -64,14 +57,8 @@ public class ResultController {
             @PathVariable Long id,
             @RequestBody Result result) {
 
-        Result updatedResult =
-                resultService.updateResult(id, result);
-
-        if (updatedResult == null) {
-            return ResponseEntity.notFound().build();
-        }
-
-        return ResponseEntity.ok(updatedResult);
+        return ResponseEntity.ok(
+                resultService.updateResult(id, result));
     }
 
     // Delete result
@@ -79,11 +66,7 @@ public class ResultController {
     public ResponseEntity<Void> deleteResult(
             @PathVariable Long id) {
 
-        boolean deleted = resultService.deleteResult(id);
-
-        if (!deleted) {
-            return ResponseEntity.notFound().build();
-        }
+        resultService.deleteResult(id);
 
         return ResponseEntity.noContent().build();
     }
@@ -94,7 +77,6 @@ public class ResultController {
             @PathVariable Long studentId) {
 
         return ResponseEntity.ok(
-                resultService.getResultsByStudentId(studentId)
-        );
+                resultService.getResultsByStudentId(studentId));
     }
 }
