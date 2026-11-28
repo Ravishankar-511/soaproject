@@ -1,3 +1,5 @@
+We have identified some better working implementation of this project and my team are working to update and implement such features
+
 🎯 Problem Statement
 Educational institutions often manage student profiles, attendance, and academic records through separate systems. This can lead to data duplication, tightly coupled applications, and difficulties in scaling during periods such as examinations and result processing.
 
