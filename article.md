@@ -561,3 +561,4 @@ For attendance, the average convenience rating was approximately 2.92/5, indicat
 
 💡 How the Survey Influenced EduPulse
 The survey findings reinforced the need for a centralized platform that simplifies student information management and improves attendance tracking. These requirements influenced our decision to implement separate Student, Attendance, and Result microservices, supported by JWT security, API Gateway, Eureka Service Discovery, and load balancing.
+this project is under updation kindly consider having time to wait for it.
